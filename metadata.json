@@ -1,0 +1,6 @@
+{
+  "name": "Skyline Motors by Saad Imports",
+  "description": "Curated luxury SUVs, verified 4x4s, and bespoke vehicle imports at Shouq Chowk, Bahria Town, Lahore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
