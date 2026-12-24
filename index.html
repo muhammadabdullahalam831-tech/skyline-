@@ -25,10 +25,29 @@
   <!-- Inline SVG Favicon (Champagne Gold SM Monogram on Obsidian) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2309090B'/%3E%3Crect x='5' y='5' width='54' height='54' rx='7' fill='none' stroke='%23C9A86A' stroke-width='1.5' stroke-opacity='0.6'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' letter-spacing='1' fill='%23C9A86A'%3ESM%3C/text%3E%3C/svg%3E" />
 
-  <!-- Fonts: Playfair Display (Headings) & Inter (Body with tabular figures) -->
+  <!-- Preload Critical LCP Hero Image (Responsive WebP) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href="images/hero-1376.webp"
+    imagesrcset="images/hero-800.webp 800w, images/hero-1376.webp 1376w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
+  <!-- Fonts: Non-blocking Playfair Display & Inter with font-display:swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  </noscript>
 
   <!-- Local Business Structured Data (Schema.org AutoDealer) -->
   <script type="application/ld+json">
@@ -733,6 +752,7 @@
         linear-gradient(125deg, #09090B 0%, #141311 55%, #09090B 100%);
     }
 
+    .hero__media.is-fallback picture,
     .hero__media.is-fallback .hero__img {
       display: none;
     }
@@ -1209,6 +1229,7 @@
         linear-gradient(150deg, #16161B 0%, #0D0D10 100%);
     }
 
+    .media-frame.is-fallback picture,
     .media-frame.is-fallback .media-frame__img {
       display: none;
     }
@@ -2906,6 +2927,54 @@
       }
     }
 
+    .gallery-thumb.is-on-request {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(201, 168, 106, 0.08), transparent 65%),
+        var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .gallery-thumb__angle {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      line-height: 1.2;
+    }
+
+    .gallery-thumb__hint {
+      font-size: 0.56rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .map-frame__placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--card);
+      pointer-events: none;
+    }
+
+    .map-frame iframe[src] + .map-frame__placeholder {
+      display: none;
+    }
+
+    .car-card {
+      contain: layout style;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .page-view.is-active {
         animation: none;
@@ -2992,14 +3061,23 @@
     <!-- Full-Screen Hero -->
     <section class="hero" id="top" aria-label="Showroom introduction">
       <div class="hero__media" id="heroMedia">
-        <img
-          src="images/hero.jpg"
-          alt="Dark Land Rover Defender 110 Urban Edition in the Skyline Motors showroom in Lahore"
-          class="hero__img"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcset="images/hero-800.webp 800w, images/hero-1376.webp 1376w"
+            sizes="100vw"
+          />
+          <img
+            src="images/hero.jpg"
+            alt="Dark Land Rover Defender 110 Urban Edition in the Skyline Motors showroom in Lahore"
+            class="hero__img"
+            width="1376"
+            height="768"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </picture>
         <div class="hero__fallback" aria-hidden="true">
           <div class="hero__fallback-text">
             <span>Featured Arrival</span>
@@ -3509,12 +3587,16 @@
 
           <div class="map-frame">
             <iframe
+              id="showroomMap"
               title="Map showing Plot 37/A, Shouq Chowk, Bahria Town, Lahore"
-              src="https://maps.google.com/maps?q=Shouq%20Chowk%2C%20Bahria%20Town%2C%20Lahore%2C%20Pakistan&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              data-src="https://maps.google.com/maps?q=Shouq%20Chowk%2C%20Bahria%20Town%2C%20Lahore%2C%20Pakistan&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              width="640"
+              height="420"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             ></iframe>
+            <div class="map-frame__placeholder" aria-hidden="true">Loading showroom map&hellip;</div>
           </div>
         </div>
       </div>
@@ -3709,8 +3791,9 @@
        - price: stored as a plain number in PKR (e.g. 48500000 = PKR 4.85 Crore)
        - categories: a car can belong to more than one filter
          Valid filters: 'Luxury SUVs', 'Imported 4x4', 'Sedans', 'Hybrid/Electric'
-       - images: local paths relative to index.html (4 images per vehicle)
-         If a photo file is missing, an elegant gradient fallback is shown.
+       - images: primary shot uses responsive WebP + progressive JPEG fallback.
+         Optional extra angles stay src: null (no broken 404 requests) until you
+         upload those photo files into images/ and set their src path below.
        ========================================================================= */
     const CARS = [
       {
@@ -3731,10 +3814,10 @@
         registration: 'Unregistered (Import File Sample)',
         location: 'Shouq Chowk, Bahria Town, Lahore',
         images: [
-          { src: 'images/defender-1.jpg', label: 'Front Three-Quarter', alt: '2023 Land Rover Defender 110 Urban Edition front three-quarter view' },
-          { src: 'images/defender-2.jpg', label: 'Rear Profile', alt: '2023 Land Rover Defender 110 Urban Edition rear profile' },
-          { src: 'images/defender-3.jpg', label: 'Interior Cabin', alt: '2023 Land Rover Defender 110 Urban Edition interior cabin' },
-          { src: 'images/defender-4.jpg', label: 'Wheel & Detail', alt: '2023 Land Rover Defender 110 Urban Edition alloy wheel and trim detail' }
+          { src: 'images/defender-1.jpg', webp: 'images/defender-1.webp', webpSm: 'images/defender-1-640.webp', width: 1376, height: 768, label: 'Front Three-Quarter', alt: '2023 Land Rover Defender 110 Urban Edition front three-quarter view' },
+          { src: null, label: 'Rear Profile', alt: '2023 Land Rover Defender 110 Urban Edition rear profile' },
+          { src: null, label: 'Interior Cabin', alt: '2023 Land Rover Defender 110 Urban Edition interior cabin' },
+          { src: null, label: 'Wheel & Detail', alt: '2023 Land Rover Defender 110 Urban Edition alloy wheel and trim detail' }
         ]
       },
       {
@@ -3755,10 +3838,10 @@
         registration: 'Unregistered (Sample)',
         location: 'Shouq Chowk, Bahria Town, Lahore',
         images: [
-          { src: 'images/land-cruiser-1.jpg', label: 'Front Three-Quarter', alt: '2022 Toyota Land Cruiser ZX pearl white front three-quarter view' },
-          { src: 'images/land-cruiser-2.jpg', label: 'Rear Profile', alt: '2022 Toyota Land Cruiser ZX rear view' },
-          { src: 'images/land-cruiser-3.jpg', label: 'Interior Cabin', alt: '2022 Toyota Land Cruiser ZX interior cabin' },
-          { src: 'images/land-cruiser-4.jpg', label: 'Cabin Detail', alt: '2022 Toyota Land Cruiser ZX console detail' }
+          { src: 'images/land-cruiser-1.jpg', webp: 'images/land-cruiser-1.webp', webpSm: 'images/land-cruiser-1-640.webp', width: 1200, height: 896, label: 'Front Three-Quarter', alt: '2022 Toyota Land Cruiser ZX pearl white front three-quarter view' },
+          { src: null, label: 'Rear Profile', alt: '2022 Toyota Land Cruiser ZX rear view' },
+          { src: null, label: 'Interior Cabin', alt: '2022 Toyota Land Cruiser ZX interior cabin' },
+          { src: null, label: 'Cabin Detail', alt: '2022 Toyota Land Cruiser ZX console detail' }
         ]
       },
       {
@@ -3779,10 +3862,10 @@
         registration: 'Lahore Registered (Sample)',
         location: 'Shouq Chowk, Bahria Town, Lahore',
         images: [
-          { src: 'images/g63-1.jpg', label: 'Front Three-Quarter', alt: '2021 Mercedes-AMG G63 obsidian black front three-quarter view' },
-          { src: 'images/g63-2.jpg', label: 'Rear Profile', alt: '2021 Mercedes-AMG G63 rear profile' },
-          { src: 'images/g63-3.jpg', label: 'Interior Cabin', alt: '2021 Mercedes-AMG G63 interior cockpit' },
-          { src: 'images/g63-4.jpg', label: 'AMG Detail', alt: '2021 Mercedes-AMG G63 wheel and exhaust detail' }
+          { src: 'images/g63-1.jpg', webp: 'images/g63-1.webp', webpSm: 'images/g63-1-640.webp', width: 1200, height: 896, label: 'Front Three-Quarter', alt: '2021 Mercedes-AMG G63 obsidian black front three-quarter view' },
+          { src: null, label: 'Rear Profile', alt: '2021 Mercedes-AMG G63 rear profile' },
+          { src: null, label: 'Interior Cabin', alt: '2021 Mercedes-AMG G63 interior cockpit' },
+          { src: null, label: 'AMG Detail', alt: '2021 Mercedes-AMG G63 wheel and exhaust detail' }
         ]
       },
       {
@@ -3803,10 +3886,10 @@
         registration: 'Unregistered (Sample)',
         location: 'Shouq Chowk, Bahria Town, Lahore',
         images: [
-          { src: 'images/lx600-1.jpg', label: 'Front Three-Quarter', alt: '2023 Lexus LX 600 sonic titanium front three-quarter view' },
-          { src: 'images/lx600-2.jpg', label: 'Rear Profile', alt: '2023 Lexus LX 600 rear view' },
-          { src: 'images/lx600-3.jpg', label: 'Interior Cabin', alt: '2023 Lexus LX 600 executive cabin' },
-          { src: 'images/lx600-4.jpg', label: 'Rear Seating', alt: '2023 Lexus LX 600 rear seating detail' }
+          { src: 'images/lx600-1.jpg', webp: 'images/lx600-1.webp', webpSm: 'images/lx600-1-640.webp', width: 1200, height: 896, label: 'Front Three-Quarter', alt: '2023 Lexus LX 600 sonic titanium front three-quarter view' },
+          { src: null, label: 'Rear Profile', alt: '2023 Lexus LX 600 rear view' },
+          { src: null, label: 'Interior Cabin', alt: '2023 Lexus LX 600 executive cabin' },
+          { src: null, label: 'Rear Seating', alt: '2023 Lexus LX 600 rear seating detail' }
         ]
       },
       {
@@ -3827,10 +3910,10 @@
         registration: 'Islamabad Registered (Sample)',
         location: 'Shouq Chowk, Bahria Town, Lahore',
         images: [
-          { src: 'images/range-rover-1.jpg', label: 'Front Three-Quarter', alt: '2022 Range Rover Autobiography front three-quarter view' },
-          { src: 'images/range-rover-2.jpg', label: 'Rear Profile', alt: '2022 Range Rover Autobiography rear profile' },
-          { src: 'images/range-rover-3.jpg', label: 'Interior Cabin', alt: '2022 Range Rover Autobiography interior' },
-          { src: 'images/range-rover-4.jpg', label: 'Executive Trim', alt: '2022 Range Rover Autobiography interior trim detail' }
+          { src: 'images/range-rover-1.jpg', webp: 'images/range-rover-1.webp', webpSm: 'images/range-rover-1-640.webp', width: 1200, height: 896, label: 'Front Three-Quarter', alt: '2022 Range Rover Autobiography front three-quarter view' },
+          { src: null, label: 'Rear Profile', alt: '2022 Range Rover Autobiography rear profile' },
+          { src: null, label: 'Interior Cabin', alt: '2022 Range Rover Autobiography interior' },
+          { src: null, label: 'Executive Trim', alt: '2022 Range Rover Autobiography interior trim detail' }
         ]
       },
       {
@@ -3851,10 +3934,10 @@
         registration: 'Lahore Registered (Sample)',
         location: 'Shouq Chowk, Bahria Town, Lahore',
         images: [
-          { src: 'images/etron-gt-1.jpg', label: 'Front Three-Quarter', alt: '2022 Audi e-tron GT daytona grey front three-quarter view' },
-          { src: 'images/etron-gt-2.jpg', label: 'Rear Profile', alt: '2022 Audi e-tron GT rear profile' },
-          { src: 'images/etron-gt-3.jpg', label: 'Interior Cabin', alt: '2022 Audi e-tron GT driver cockpit' },
-          { src: 'images/etron-gt-4.jpg', label: 'Charging & Detail', alt: '2022 Audi e-tron GT wheel and trim detail' }
+          { src: 'images/etron-gt-1.jpg', webp: 'images/etron-gt-1.webp', webpSm: 'images/etron-gt-1-640.webp', width: 1200, height: 896, label: 'Front Three-Quarter', alt: '2022 Audi e-tron GT daytona grey front three-quarter view' },
+          { src: null, label: 'Rear Profile', alt: '2022 Audi e-tron GT rear profile' },
+          { src: null, label: 'Interior Cabin', alt: '2022 Audi e-tron GT driver cockpit' },
+          { src: null, label: 'Charging & Detail', alt: '2022 Audi e-tron GT wheel and trim detail' }
         ]
       }
     ];
@@ -4032,7 +4115,11 @@
 
       const heroImg = dom.heroMedia.querySelector('img');
       if (heroImg) {
-        heroImg.setAttribute('src', CONFIG.heroImage);
+        if (CONFIG.heroImage !== 'images/hero.jpg') {
+          const heroSource = dom.heroMedia.querySelector('source');
+          if (heroSource) heroSource.remove();
+          heroImg.setAttribute('src', CONFIG.heroImage);
+        }
         heroImg.addEventListener('error', function () {
           dom.heroMedia.classList.add('is-fallback');
         }, { once: true });
@@ -4085,8 +4172,14 @@
       }
     });
 
+    let scrollTicking = false;
     window.addEventListener('scroll', function () {
-      dom.siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function () {
+        dom.siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+        scrollTicking = false;
+      });
     }, { passive: true });
 
     /* =========================================================================
@@ -4174,60 +4267,7 @@
         return;
       }
 
-      const html = cars.map(function (car) {
-        const primaryImg = car.images[0];
-        const isCompared = state.compareIds.includes(car.id);
-        const waUrl = buildWhatsAppUrl(makeCarInquiryMessage(car));
-
-        return (
-          '<article class="car-card' + (isCompared ? ' is-compared' : '') + '" data-car-id="' + escapeHTML(car.id) + '">' +
-            '<div class="media-frame" role="button" tabindex="0" data-open-details="' + escapeHTML(car.id) + '" aria-label="View details for ' + escapeHTML(car.name) + '" style="cursor:pointer;">' +
-              '<span class="car-card__status">' + escapeHTML(car.status) + '</span>' +
-              '<img src="' + escapeHTML(primaryImg.src) + '" alt="' + escapeHTML(primaryImg.alt) + '" class="media-frame__img" loading="lazy" decoding="async" />' +
-              '<div class="media-frame__fallback" aria-hidden="true">' +
-                '<span class="media-frame__fallback-label">' + escapeHTML(car.year) + '</span>' +
-                '<span class="media-frame__fallback-name">' + escapeHTML(car.name) + '</span>' +
-                '<span class="media-frame__fallback-note">Photo pending</span>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="car-card__body">' +
-              '<p class="car-card__kicker">' + escapeHTML(car.categories.join(' · ')) + '</p>' +
-              '<button type="button" class="car-card__title-btn" data-open-details="' + escapeHTML(car.id) + '">' + escapeHTML(car.name) + '</button>' +
-
-              '<div class="car-card__specs tabular">' +
-                '<span>' + escapeHTML(car.year) + '</span>' +
-                '<span>' + escapeHTML(formatMileage(car.mileageKm)) + '</span>' +
-                '<span>' + escapeHTML(car.transmission) + '</span>' +
-                '<span>' + escapeHTML(car.fuel) + '</span>' +
-              '</div>' +
-
-              '<div class="car-card__footer">' +
-                '<div class="car-card__price-row">' +
-                  '<span class="car-card__price tabular">' + escapeHTML(formatPKR(car.price)) + '</span>' +
-                  '<span class="car-card__demo-note">Demo price</span>' +
-                '</div>' +
-
-                '<div class="car-card__actions">' +
-                  '<button type="button" class="btn btn-gold-outline btn-sm" data-open-details="' + escapeHTML(car.id) + '">View Details</button>' +
-                  '<a href="' + escapeHTML(waUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-icon" aria-label="Inquire about ' + escapeHTML(car.name) + ' on WhatsApp">' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">' +
-                      '<path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
-                    '</svg>' +
-                  '</a>' +
-                '</div>' +
-
-                '<label class="compare-toggle">' +
-                  '<input type="checkbox" data-compare-id="' + escapeHTML(car.id) + '"' + (isCompared ? ' checked' : '') + ' />' +
-                  '<span>Compare</span>' +
-                '</label>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
-
-      dom.carGrid.innerHTML = html;
+      dom.carGrid.innerHTML = cars.map(buildCarCardHTML).join('');
       bindImageFallbacks(dom.carGrid);
     }
 
@@ -4259,10 +4299,12 @@
       renderInventory();
     });
 
+    let searchDebounceTimer = null;
     dom.searchInput.addEventListener('input', function () {
       state.search = dom.searchInput.value;
       dom.searchClear.classList.toggle('is-visible', state.search.length > 0);
-      renderInventory();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(renderInventory, 100);
     });
 
     dom.searchClear.addEventListener('click', function () {
@@ -4370,7 +4412,10 @@
           '<th>' +
             '<div class="compare-media">' +
               '<div class="media-frame">' +
-                '<img src="' + escapeHTML(img.src) + '" alt="' + escapeHTML(img.alt) + '" class="media-frame__img" loading="lazy" />' +
+                '<picture>' +
+                  (img.webpSm ? '<source type="image/webp" srcset="' + escapeHTML(img.webpSm) + '" />' : '') +
+                  '<img src="' + escapeHTML(img.src) + '" alt="' + escapeHTML(img.alt) + '" class="media-frame__img" width="' + (img.width || 1200) + '" height="' + (img.height || 896) + '" loading="lazy" decoding="async" />' +
+                '</picture>' +
                 '<div class="media-frame__fallback" aria-hidden="true">' +
                   '<span class="media-frame__fallback-label">' + escapeHTML(car.year) + '</span>' +
                   '<span class="media-frame__fallback-name" style="font-size:0.9rem;">' + escapeHTML(car.shortName) + '</span>' +
@@ -4409,10 +4454,21 @@
       const activeImg = car.images[0];
 
       const thumbsHTML = car.images.map(function (img, idx) {
+        if (!img.src) {
+          return (
+            '<button type="button" class="gallery-thumb is-on-request" data-gallery-idx="' + idx + '" aria-current="false" aria-label="Request photo for ' + escapeHTML(img.label) + '">' +
+              '<span class="gallery-thumb__angle">' + escapeHTML(img.label) + '</span>' +
+              '<span class="gallery-thumb__hint">On request</span>' +
+            '</button>'
+          );
+        }
         return (
           '<button type="button" class="gallery-thumb" data-gallery-idx="' + idx + '" aria-current="' + (idx === 0 ? 'true' : 'false') + '" aria-label="View image ' + (idx + 1) + ': ' + escapeHTML(img.label) + '">' +
             '<div class="media-frame">' +
-              '<img src="' + escapeHTML(img.src) + '" alt="' + escapeHTML(img.alt) + '" class="media-frame__img" loading="lazy" />' +
+              '<picture>' +
+                (img.webpSm ? '<source type="image/webp" srcset="' + escapeHTML(img.webpSm) + '" />' : '') +
+                '<img src="' + escapeHTML(img.src) + '" alt="' + escapeHTML(img.alt) + '" class="media-frame__img" width="' + (img.width || 1200) + '" height="' + (img.height || 896) + '" loading="lazy" decoding="async" />' +
+              '</picture>' +
               '<div class="media-frame__fallback" aria-hidden="true">' +
                 '<span class="media-frame__fallback-label">' + escapeHTML(img.label) + '</span>' +
               '</div>' +
@@ -4471,11 +4527,14 @@
       dom.detailsBody.innerHTML =
         '<div class="gallery-main">' +
           '<div class="media-frame" id="drawerMainFrame">' +
-            '<img src="' + escapeHTML(activeImg.src) + '" alt="' + escapeHTML(activeImg.alt) + '" class="media-frame__img" id="drawerMainImg" />' +
+            '<picture id="drawerMainPicture">' +
+              (activeImg.webp ? '<source type="image/webp" srcset="' + escapeHTML(activeImg.webpSm ? activeImg.webpSm + ' 640w, ' + activeImg.webp + ' 1200w' : activeImg.webp) + '" sizes="(max-width: 767px) 100vw, 600px" />' : '') +
+              '<img src="' + escapeHTML(activeImg.src) + '" alt="' + escapeHTML(activeImg.alt) + '" class="media-frame__img" id="drawerMainImg" width="' + (activeImg.width || 1200) + '" height="' + (activeImg.height || 896) + '" decoding="async" />' +
+            '</picture>' +
             '<div class="media-frame__fallback" aria-hidden="true">' +
               '<span class="media-frame__fallback-label" id="drawerFallbackLabel">' + escapeHTML(activeImg.label) + '</span>' +
               '<span class="media-frame__fallback-name">' + escapeHTML(car.name) + '</span>' +
-              '<span class="media-frame__fallback-note">Add ' + escapeHTML(activeImg.src) + ' to display this angle</span>' +
+              '<a href="' + escapeHTML(buildWhatsAppUrl('Assalam-o-Alaikum Skyline Motors by Saad Imports,\nPlease share ' + activeImg.label + ' photos for:\n' + car.name + ' (' + car.year + ')')) + '" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm" id="drawerRequestPhotoBtn" style="margin-top:12px;">Request Photo on WhatsApp</a>' +
             '</div>' +
             '<span class="gallery-caption" id="drawerGalleryCaption">1 / ' + car.images.length + ' · ' + escapeHTML(activeImg.label) + '</span>' +
           '</div>' +
@@ -4547,21 +4606,42 @@
       state.activeImageIdx = idx;
 
       const mainFrame = document.getElementById('drawerMainFrame');
+      const mainPic = document.getElementById('drawerMainPicture');
       const mainImg = document.getElementById('drawerMainImg');
       const caption = document.getElementById('drawerGalleryCaption');
       const fbLabel = document.getElementById('drawerFallbackLabel');
-      const fbNote = mainFrame.querySelector('.media-frame__fallback-note');
+      const reqBtn = document.getElementById('drawerRequestPhotoBtn');
 
-      mainFrame.classList.remove('is-fallback');
-      mainImg.onload = null;
-      mainImg.onerror = function () {
-        mainFrame.classList.add('is-fallback');
-      };
-      mainImg.setAttribute('src', imgData.src);
-      mainImg.setAttribute('alt', imgData.alt);
       if (caption) caption.textContent = (idx + 1) + ' / ' + car.images.length + ' · ' + imgData.label;
       if (fbLabel) fbLabel.textContent = imgData.label;
-      if (fbNote) fbNote.textContent = 'Add ' + imgData.src + ' to display this angle';
+      if (reqBtn) {
+        reqBtn.setAttribute('href', buildWhatsAppUrl(
+          'Assalam-o-Alaikum Skyline Motors by Saad Imports,\nPlease share ' + imgData.label + ' photos for:\n' + car.name + ' (' + car.year + ')'
+        ));
+      }
+
+      const fbWrap = mainFrame.querySelector('.media-frame__fallback');
+      if (!imgData.src) {
+        // Optional angle not yet uploaded — show clean studio card with zero 404 request
+        mainFrame.classList.add('is-fallback');
+        if (fbWrap) fbWrap.setAttribute('aria-hidden', 'false');
+      } else {
+        mainFrame.classList.remove('is-fallback');
+        if (fbWrap) fbWrap.setAttribute('aria-hidden', 'true');
+        const sourceEl = mainPic ? mainPic.querySelector('source') : null;
+        if (sourceEl && imgData.webp) {
+          sourceEl.setAttribute('srcset', imgData.webpSm ? imgData.webpSm + ' 640w, ' + imgData.webp + ' 1200w' : imgData.webp);
+        } else if (sourceEl) {
+          sourceEl.removeAttribute('srcset');
+        }
+        mainImg.onload = null;
+        mainImg.onerror = function () {
+          mainFrame.classList.add('is-fallback');
+          if (fbWrap) fbWrap.setAttribute('aria-hidden', 'false');
+        };
+        mainImg.setAttribute('src', imgData.src);
+        mainImg.setAttribute('alt', imgData.alt);
+      }
 
       dom.detailsBody.querySelectorAll('.gallery-thumb').forEach(function (thumb) {
         thumb.setAttribute('aria-current', String(Number(thumb.dataset.galleryIdx) === idx));
@@ -4927,11 +5007,13 @@
         '<article class="car-card' + (isCompared ? ' is-compared' : '') + '" data-car-id="' + escapeHTML(car.id) + '">' +
           '<div class="media-frame" role="button" tabindex="0" data-open-details="' + escapeHTML(car.id) + '" aria-label="View details for ' + escapeHTML(car.name) + '" style="cursor:pointer;">' +
             '<span class="car-card__status">' + escapeHTML(car.status) + '</span>' +
-            '<img src="' + escapeHTML(primaryImg.src) + '" alt="' + escapeHTML(primaryImg.alt) + '" class="media-frame__img" loading="lazy" decoding="async" />' +
+            '<picture>' +
+              (primaryImg.webp ? '<source type="image/webp" srcset="' + escapeHTML(primaryImg.webpSm ? primaryImg.webpSm + ' 640w, ' + primaryImg.webp + ' 1200w' : primaryImg.webp) + '" sizes="(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 400px" />' : '') +
+              '<img src="' + escapeHTML(primaryImg.src) + '" alt="' + escapeHTML(primaryImg.alt) + '" class="media-frame__img" width="' + (primaryImg.width || 1200) + '" height="' + (primaryImg.height || 896) + '" loading="lazy" decoding="async" />' +
+            '</picture>' +
             '<div class="media-frame__fallback" aria-hidden="true">' +
               '<span class="media-frame__fallback-label">' + escapeHTML(car.year) + '</span>' +
               '<span class="media-frame__fallback-name">' + escapeHTML(car.name) + '</span>' +
-              '<span class="media-frame__fallback-note">Photo pending</span>' +
             '</div>' +
           '</div>' +
 
@@ -5091,9 +5173,14 @@
         switchFormTab(route.tab);
       }
 
-      if (route.page === 'inventory') {
-        syncCompareCheckboxes();
-      } else if (route.page === 'home') {
+      if (route.page === 'showroom') {
+        const mapEl = document.getElementById('showroomMap');
+        if (mapEl && !mapEl.getAttribute('src') && mapEl.dataset.src) {
+          mapEl.setAttribute('src', mapEl.dataset.src);
+        }
+      }
+
+      if (route.page === 'inventory' || route.page === 'home') {
         syncCompareCheckboxes();
       }
 
