@@ -2657,6 +2657,260 @@
         transform: none !important;
       }
     }
+
+    /* =========================================================================
+       MULTI-PAGE VIEWS (Separate Pages via Hash Routing)
+       ========================================================================= */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+      animation: pageEnter 280ms var(--ease) both;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-head {
+      padding-top: var(--sp-5);
+      padding-bottom: var(--sp-4);
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 65% 100% at 85% 0%, rgba(201, 168, 106, 0.08), transparent 70%),
+        var(--bg);
+    }
+
+    @media (min-width: 768px) {
+      .page-head {
+        padding-top: var(--sp-6);
+        padding-bottom: var(--sp-5);
+      }
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      transition: color 160ms var(--ease);
+    }
+
+    .breadcrumb:hover {
+      color: var(--gold);
+    }
+
+    .breadcrumb svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .page-section {
+      padding-block: var(--sp-6);
+    }
+
+    @media (min-width: 768px) {
+      .page-section {
+        padding-block: var(--sp-8);
+      }
+    }
+
+    /* Active Navigation State */
+    .nav-links a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    .nav-links a[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
+
+    .mobile-menu__link[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    .footer-nav a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    /* Home Page: Featured Preview & Editorial Page Doors */
+    .featured-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-4);
+    }
+
+    @media (min-width: 768px) {
+      .featured-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: var(--sp-5);
+      }
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .doors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .doors-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .door-card {
+      background: var(--card);
+      padding: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 164px;
+      transition: background-color 180ms var(--ease);
+    }
+
+    .door-card:hover {
+      background: var(--card-hover);
+    }
+
+    .door-card__eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .door-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .door-card__desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .door-card__arrow {
+      margin-top: auto;
+      padding-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .door-card__arrow svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 180ms var(--ease);
+    }
+
+    .door-card:hover .door-card__arrow svg {
+      transform: translateX(3px);
+    }
+
+    /* Sub-page Quiet CTA Band */
+    .cta-band {
+      margin-top: var(--sp-6);
+      padding: var(--sp-4) var(--sp-3);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    @media (min-width: 768px) {
+      .cta-band {
+        padding: var(--sp-4) var(--sp-5);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .cta-band__title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .cta-band__text {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .cta-band__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .docs-panel {
+      margin-top: var(--sp-6);
+      padding: var(--sp-3);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 640px) {
+      .docs-panel {
+        padding: var(--sp-4);
+      }
+    }
+
+    .docs-grid {
+      margin-top: var(--sp-2);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .docs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-view.is-active {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2676,21 +2930,21 @@
   <!-- 1. Glass Sticky Navbar -->
   <header class="site-header" id="siteHeader">
     <div class="container navbar">
-      <a href="#top" class="brand" aria-label="Skyline Motors by Saad Imports home">
+      <a href="#/" class="brand" aria-label="Skyline Motors by Saad Imports home" data-nav="home">
         <span class="brand__name">Skyline Motors</span>
         <span class="brand__sub">By Saad Imports</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#inventory">Inventory</a>
-        <a href="#services">Services</a>
-        <a href="#process">Import Process</a>
-        <a href="#inquiry" data-open-tab="trade">Trade-In</a>
-        <a href="#showroom">Showroom</a>
+        <a href="#/inventory" data-nav="inventory">Inventory</a>
+        <a href="#/services" data-nav="services">Services</a>
+        <a href="#/process" data-nav="process">Import Process</a>
+        <a href="#/trade-in" data-nav="trade-in">Trade-In</a>
+        <a href="#/showroom" data-nav="showroom">Showroom</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#showroom" class="btn btn-gold-outline nav-book-btn">Book Visit</a>
+        <a href="#/showroom" class="btn btn-gold-outline nav-book-btn">Book Visit</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path class="menu-icon-open" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -2703,19 +2957,22 @@
     <!-- Mobile Slide-Down Menu -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <nav class="mobile-menu__inner" aria-label="Mobile navigation">
-        <a href="#inventory" class="mobile-menu__link">Inventory
+        <a href="#/" class="mobile-menu__link" data-nav="home">Home
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a href="#services" class="mobile-menu__link">Services
+        <a href="#/inventory" class="mobile-menu__link" data-nav="inventory">Inventory
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a href="#process" class="mobile-menu__link">Import Process
+        <a href="#/services" class="mobile-menu__link" data-nav="services">Services
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a href="#inquiry" data-open-tab="trade" class="mobile-menu__link">Trade-In
+        <a href="#/process" class="mobile-menu__link" data-nav="process">Import Process
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
-        <a href="#showroom" class="mobile-menu__link">Showroom
+        <a href="#/trade-in" class="mobile-menu__link" data-nav="trade-in">Trade-In
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#/showroom" class="mobile-menu__link" data-nav="showroom">Showroom
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
         <div class="mobile-menu__meta">
@@ -2730,7 +2987,9 @@
   </header>
 
   <main id="main-content">
-    <!-- 2. Full-Screen Hero -->
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <div class="page-view is-active" data-page="home">
+    <!-- Full-Screen Hero -->
     <section class="hero" id="top" aria-label="Showroom introduction">
       <div class="hero__media" id="heroMedia">
         <img
@@ -2756,7 +3015,7 @@
           <h1 class="hero__title">Curated Luxury. Verified Imports.</h1>
           <p class="hero__subtitle">Handpicked 4x4s, executive sedans and bespoke imports at Shouq Chowk, Bahria Town.</p>
           <div class="hero__ctas">
-            <a href="#inventory" class="btn btn-gold">Explore Inventory</a>
+            <a href="#/inventory" class="btn btn-gold">Explore Inventory</a>
             <a href="https://wa.me/923214248276" target="_blank" rel="noopener noreferrer" data-wa-general class="btn btn-emerald">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -2790,21 +3049,89 @@
       </div>
     </section>
 
-    <!-- 3. Services -->
-    <section class="section" id="services" aria-labelledby="servicesTitle">
+    <!-- Home Preview: 3 Featured Arrivals (Full catalog on #/inventory) -->
+    <section class="section" aria-labelledby="featuredHomeTitle">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Services</span>
-          <h2 class="section-title" id="servicesTitle">Tailored for discerning buyers and sellers</h2>
-          <p class="section-subtitle">Whether acquiring from our floor, commissioning an overseas import, or upgrading your current vehicle, every step stays personal and direct.</p>
+        <div class="featured-header">
+          <div>
+            <span class="eyebrow">Selected Arrivals</span>
+            <h2 class="section-title" id="featuredHomeTitle">Featured on the Floor</h2>
+            <p class="section-subtitle">A curated preview of our demo collection. Browse all vehicles, filter by category, or compare side by side on the Inventory page.</p>
+          </div>
+          <a href="#/inventory" class="btn btn-gold-outline">View All Vehicles</a>
         </div>
 
-        <div class="services-grid reveal">
+        <div class="car-grid" id="featuredGrid" aria-live="polite">
+          <!-- Populated cleanly from CARS array (first 3 featured vehicles) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Preview: Dedicated Page Doors -->
+    <section class="section" aria-labelledby="explorePagesTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Explore Showroom</span>
+          <h2 class="section-title" id="explorePagesTitle">Everything in its own space</h2>
+        </div>
+
+        <div class="doors-grid">
+          <a href="#/services" class="door-card">
+            <span class="door-card__eyebrow">01 &middot; Services</span>
+            <h3 class="door-card__title">Buy, Import &amp; Sell</h3>
+            <p class="door-card__desc">Dedicated support for showroom sales, custom overseas sourcing, trade-ins, and consignment.</p>
+            <span class="door-card__arrow">Open Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a href="#/process" class="door-card">
+            <span class="door-card__eyebrow">02 &middot; How It Works</span>
+            <h3 class="door-card__title">Import Process</h3>
+            <p class="door-card__desc">Four transparent milestones from sharing your brief to collecting your keys in Lahore.</p>
+            <span class="door-card__arrow">See Process <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a href="#/trade-in" class="door-card">
+            <span class="door-card__eyebrow">03 &middot; Concierge</span>
+            <h3 class="door-card__title">Request or Trade-In</h3>
+            <p class="door-card__desc">Request a bespoke car import or send your current vehicle details straight to WhatsApp.</p>
+            <span class="door-card__arrow">Open Form <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+
+          <a href="#/showroom" class="door-card">
+            <span class="door-card__eyebrow">04 &middot; Visit Us</span>
+            <h3 class="door-card__title">Lahore Showroom</h3>
+            <p class="door-card__desc">Directions, contact line, and interactive map for Plot 37/A, Shouq Chowk, Bahria Town.</p>
+            <span class="door-card__arrow">Visit Showroom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== PAGE 2: SERVICES ==================== -->
+    <div class="page-view" data-page="services">
+      <div class="page-head">
+        <div class="container">
+          <a href="#/" class="breadcrumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            Back to Home
+          </a>
+          <div>
+            <span class="eyebrow">Services</span>
+            <h1 class="section-title" id="servicesTitle">Tailored for discerning buyers and sellers</h1>
+            <p class="section-subtitle">Whether acquiring from our floor, commissioning an overseas import, or upgrading your current vehicle, every step stays personal and direct.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="page-section" id="services" aria-labelledby="servicesTitle">
+        <div class="container">
+          <div class="services-grid">
           <article class="service-card">
             <span class="service-card__num">01</span>
             <h3 class="service-card__title">Buy</h3>
             <p class="service-card__desc">Ready-to-inspect luxury SUVs, executive sedans, and flagship 4x4s available for viewing at Bahria Town.</p>
-            <a href="#inventory" class="service-card__link">Browse Inventory
+            <a href="#/inventory" class="service-card__link">Browse Inventory
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
@@ -2813,7 +3140,7 @@
             <span class="service-card__num">02</span>
             <h3 class="service-card__title">Custom Import</h3>
             <p class="service-card__desc">Share your preferred model, grade, and colour. We source and coordinate documentation for Lahore handover.</p>
-            <a href="#inquiry" data-open-tab="request" class="service-card__link">Request a Car
+            <a href="#/trade-in?tab=request" class="service-card__link">Request a Car
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
@@ -2822,7 +3149,7 @@
             <span class="service-card__num">03</span>
             <h3 class="service-card__title">Trade-In</h3>
             <p class="service-card__desc">Transition cleanly into your next vehicle with a fair, transparent appraisal of your current car.</p>
-            <a href="#inquiry" data-open-tab="trade" class="service-card__link">Start Trade-In
+            <a href="#/trade-in?tab=trade" class="service-card__link">Start Trade-In
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
@@ -2831,22 +3158,44 @@
             <span class="service-card__num">04</span>
             <h3 class="service-card__title">Sell Your Car</h3>
             <p class="service-card__desc">Discreet showroom consignment and direct acquisition inquiries for well-kept luxury and imported vehicles.</p>
-            <a href="#inquiry" data-open-tab="trade" class="service-card__link">Submit Details
+            <a href="#/trade-in?tab=trade" class="service-card__link">Submit Details
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </article>
         </div>
+
+        <div class="cta-band">
+          <div>
+            <h2 class="cta-band__title">Need help choosing the right option?</h2>
+            <p class="cta-band__text">Speak directly with Skyline Motors by Saad Imports on WhatsApp or review our four-step import workflow.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="#/process" class="btn btn-gold-outline">Import Process</a>
+            <a href="https://wa.me/923214248276" target="_blank" rel="noopener noreferrer" data-wa-general class="btn btn-emerald">WhatsApp Showroom</a>
+          </div>
+        </div>
       </div>
     </section>
+    </div>
 
-    <!-- 4. Inventory -->
-    <section class="section" id="inventory" aria-labelledby="inventoryTitle">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Showroom Collection</span>
-          <h2 class="section-title" id="inventoryTitle">Curated Inventory</h2>
-          <p class="section-subtitle">Sample listings presented for demonstration. Confirm live availability, exact specifications, and final pricing directly with the showroom.</p>
+    <!-- ==================== PAGE 3: INVENTORY ==================== -->
+    <div class="page-view" data-page="inventory">
+      <div class="page-head">
+        <div class="container">
+          <a href="#/" class="breadcrumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            Back to Home
+          </a>
+          <div>
+            <span class="eyebrow">Showroom Collection</span>
+            <h1 class="section-title" id="inventoryTitle">Curated Inventory</h1>
+            <p class="section-subtitle">Sample listings presented for demonstration. Confirm live availability, exact specifications, and final pricing directly with the showroom.</p>
+          </div>
         </div>
+      </div>
+
+      <section class="page-section" id="inventory" aria-labelledby="inventoryTitle">
+        <div class="container">
 
         <div class="inventory-controls reveal">
           <div class="inventory-top-row">
@@ -2896,17 +3245,27 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- 8. Four-Step Import Process -->
-    <section class="section" id="process" aria-labelledby="processTitle">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">How It Works</span>
-          <h2 class="section-title" id="processTitle">A calm, transparent import process</h2>
-          <p class="section-subtitle">From initial brief to key handover in Lahore, every milestone is documented clearly before you commit.</p>
+    <!-- ==================== PAGE 4: IMPORT PROCESS ==================== -->
+    <div class="page-view" data-page="process">
+      <div class="page-head">
+        <div class="container">
+          <a href="#/" class="breadcrumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            Back to Home
+          </a>
+          <div>
+            <span class="eyebrow">How It Works</span>
+            <h1 class="section-title" id="processTitle">A calm, transparent import process</h1>
+            <p class="section-subtitle">From initial brief to key handover in Lahore, every milestone is documented clearly before you commit.</p>
+          </div>
         </div>
+      </div>
 
-        <ol class="process-list reveal">
+      <section class="page-section" id="process" aria-labelledby="processTitle">
+        <div class="container">
+          <ol class="process-list">
           <li class="process-step">
             <span class="process-step__num">01</span>
             <h3 class="process-step__title">Share Requirement</h3>
@@ -2928,17 +3287,68 @@
             <p class="process-step__desc">Complete your final walkthrough and collect your keys at Plot 37/A, Shouq Chowk, Bahria Town.</p>
           </li>
         </ol>
+
+        <div class="docs-panel">
+          <div class="drawer-section__head">
+            <h2 class="drawer-section__title">Documents Reviewed Before Handover</h2>
+            <span class="drawer-section__note">Sample checklist, to be confirmed by dealer</span>
+          </div>
+          <ul class="docs-grid">
+            <li class="checklist-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
+              <span>Auction sheet or overseas export history summary</span>
+            </li>
+            <li class="checklist-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
+              <span>Clearance, import file, and chassis verification</span>
+            </li>
+            <li class="checklist-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
+              <span>Walkaround photos and physical condition inspection</span>
+            </li>
+            <li class="checklist-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
+              <span>Registration status, token tax, and transfer guidance</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h2 class="cta-band__title">Have a specific vehicle in mind?</h2>
+            <p class="cta-band__text">Share your preferred model, year, and budget to start a bespoke sourcing inquiry.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="#/trade-in?tab=request" class="btn btn-gold">Request a Car</a>
+            <a href="https://wa.me/923214248276" target="_blank" rel="noopener noreferrer" data-wa-general class="btn btn-emerald">WhatsApp Showroom</a>
+          </div>
+        </div>
       </div>
     </section>
+    </div>
 
-    <!-- 9. Tabbed Form: Request a Car / Trade-In or Sell -->
-    <section class="section" id="inquiry" aria-labelledby="inquiryTitle">
-      <div class="container">
-        <div class="form-layout">
-          <div class="reveal">
+    <!-- ==================== PAGE 5: TRADE-IN & REQUEST ==================== -->
+    <div class="page-view" data-page="trade-in">
+      <div class="page-head">
+        <div class="container">
+          <a href="#/" class="breadcrumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            Back to Home
+          </a>
+          <div>
             <span class="eyebrow">Direct Concierge</span>
-            <h2 class="section-title" id="inquiryTitle">Request a car or arrange a trade-in</h2>
+            <h1 class="section-title" id="inquiryTitle">Request a car or arrange a trade-in</h1>
             <p class="section-subtitle">Share a few details and the form prepares a neatly structured WhatsApp message straight to our showroom team.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="page-section" id="inquiry" aria-labelledby="inquiryTitle">
+        <div class="container">
+          <div class="form-layout">
+            <div>
+              <h2 class="drawer-section__title" style="font-size:1.35rem;">How we respond</h2>
+              <p class="section-subtitle" style="margin-top:8px;">All inquiries go directly to the showroom WhatsApp with no middlemen or waiting queues.</p>
 
             <dl class="form-aside-list">
               <div class="form-aside-item">
@@ -3027,17 +3437,27 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- 10. Visit Showroom -->
-    <section class="section" id="showroom" aria-labelledby="showroomTitle">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Visit Us</span>
-          <h2 class="section-title" id="showroomTitle">Shouq Chowk, Bahria Town</h2>
-          <p class="section-subtitle">Arrange a private viewing in Lahore or reach out directly on phone and WhatsApp before visiting.</p>
+    <!-- ==================== PAGE 6: SHOWROOM ==================== -->
+    <div class="page-view" data-page="showroom">
+      <div class="page-head">
+        <div class="container">
+          <a href="#/" class="breadcrumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            Back to Home
+          </a>
+          <div>
+            <span class="eyebrow">Visit Us</span>
+            <h1 class="section-title" id="showroomTitle">Shouq Chowk, Bahria Town</h1>
+            <p class="section-subtitle">Arrange a private viewing in Lahore or reach out directly on phone and WhatsApp before visiting.</p>
+          </div>
         </div>
+      </div>
 
-        <div class="visit-grid reveal">
+      <section class="page-section" id="showroom" aria-labelledby="showroomTitle">
+        <div class="container">
+          <div class="visit-grid">
           <div class="visit-details">
             <dl class="visit-list">
               <div>
@@ -3099,23 +3519,25 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a href="#top" class="brand" aria-label="Skyline Motors by Saad Imports">
+        <a href="#/" class="brand" aria-label="Skyline Motors by Saad Imports" data-nav="home">
           <span class="brand__name">Skyline Motors</span>
           <span class="brand__sub">By Saad Imports</span>
         </a>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#inventory">Inventory</a>
-          <a href="#services">Services</a>
-          <a href="#process">Import Process</a>
-          <a href="#inquiry" data-open-tab="trade">Trade-In</a>
-          <a href="#showroom">Showroom</a>
+          <a href="#/" data-nav="home">Home</a>
+          <a href="#/inventory" data-nav="inventory">Inventory</a>
+          <a href="#/services" data-nav="services">Services</a>
+          <a href="#/process" data-nav="process">Import Process</a>
+          <a href="#/trade-in" data-nav="trade-in">Trade-In</a>
+          <a href="#/showroom" data-nav="showroom">Showroom</a>
         </nav>
       </div>
 
@@ -3152,7 +3574,7 @@
       </svg>
       <span>WhatsApp</span>
     </a>
-    <a href="#inventory" class="mobile-bar-btn mobile-bar-btn--browse">
+    <a href="#/inventory" class="mobile-bar-btn mobile-bar-btn--browse" data-nav="inventory">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
         <rect x="3" y="4" width="7" height="7" rx="1"/>
         <rect x="14" y="4" width="7" height="7" rx="1"/>
@@ -3534,6 +3956,7 @@
       sortSelect: document.getElementById('sortSelect'),
       filterBar: document.getElementById('filterBar'),
       resultCount: document.getElementById('resultCount'),
+      featuredGrid: document.getElementById('featuredGrid'),
       carGrid: document.getElementById('carGrid'),
       compareBar: document.getElementById('compareBar'),
       compareBarCount: document.getElementById('compareBarCount'),
@@ -3888,6 +4311,7 @@
       if (card) {
         card.classList.toggle('is-compared', checkbox.checked);
       }
+      syncCompareCheckboxes();
       updateCompareBar();
     });
 
@@ -3912,11 +4336,7 @@
 
     function clearCompare() {
       state.compareIds = [];
-      dom.carGrid.querySelectorAll('input[data-compare-id]').forEach(function (cb) {
-        cb.checked = false;
-        const card = cb.closest('.car-card');
-        if (card) card.classList.remove('is-compared');
-      });
+      syncCompareCheckboxes();
       updateCompareBar();
       if (state.activeDrawer === 'compare') {
         closeActiveDrawer();
@@ -4496,11 +4916,218 @@
     }
 
     /* =========================================================================
+       HOME FEATURED PREVIEW (Shares exact card renderer & compare state)
+       ========================================================================= */
+    function buildCarCardHTML(car) {
+      const primaryImg = car.images[0];
+      const isCompared = state.compareIds.includes(car.id);
+      const waUrl = buildWhatsAppUrl(makeCarInquiryMessage(car));
+
+      return (
+        '<article class="car-card' + (isCompared ? ' is-compared' : '') + '" data-car-id="' + escapeHTML(car.id) + '">' +
+          '<div class="media-frame" role="button" tabindex="0" data-open-details="' + escapeHTML(car.id) + '" aria-label="View details for ' + escapeHTML(car.name) + '" style="cursor:pointer;">' +
+            '<span class="car-card__status">' + escapeHTML(car.status) + '</span>' +
+            '<img src="' + escapeHTML(primaryImg.src) + '" alt="' + escapeHTML(primaryImg.alt) + '" class="media-frame__img" loading="lazy" decoding="async" />' +
+            '<div class="media-frame__fallback" aria-hidden="true">' +
+              '<span class="media-frame__fallback-label">' + escapeHTML(car.year) + '</span>' +
+              '<span class="media-frame__fallback-name">' + escapeHTML(car.name) + '</span>' +
+              '<span class="media-frame__fallback-note">Photo pending</span>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="car-card__body">' +
+            '<p class="car-card__kicker">' + escapeHTML(car.categories.join(' · ')) + '</p>' +
+            '<button type="button" class="car-card__title-btn" data-open-details="' + escapeHTML(car.id) + '">' + escapeHTML(car.name) + '</button>' +
+
+            '<div class="car-card__specs tabular">' +
+              '<span>' + escapeHTML(car.year) + '</span>' +
+              '<span>' + escapeHTML(formatMileage(car.mileageKm)) + '</span>' +
+              '<span>' + escapeHTML(car.transmission) + '</span>' +
+              '<span>' + escapeHTML(car.fuel) + '</span>' +
+            '</div>' +
+
+            '<div class="car-card__footer">' +
+              '<div class="car-card__price-row">' +
+                '<span class="car-card__price tabular">' + escapeHTML(formatPKR(car.price)) + '</span>' +
+                '<span class="car-card__demo-note">Demo price</span>' +
+              '</div>' +
+
+              '<div class="car-card__actions">' +
+                '<button type="button" class="btn btn-gold-outline btn-sm" data-open-details="' + escapeHTML(car.id) + '">View Details</button>' +
+                '<a href="' + escapeHTML(waUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-icon" aria-label="Inquire about ' + escapeHTML(car.name) + ' on WhatsApp">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">' +
+                    '<path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>' +
+                  '</svg>' +
+                '</a>' +
+              '</div>' +
+
+              '<label class="compare-toggle">' +
+                '<input type="checkbox" data-compare-id="' + escapeHTML(car.id) + '"' + (isCompared ? ' checked' : '') + ' />' +
+                '<span>Compare</span>' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function renderFeaturedHome() {
+      if (!dom.featuredGrid) return;
+      const featured = CARS.slice().sort(function (a, b) {
+        return a.featuredOrder - b.featuredOrder;
+      }).slice(0, 3);
+      dom.featuredGrid.innerHTML = featured.map(buildCarCardHTML).join('');
+      bindImageFallbacks(dom.featuredGrid);
+    }
+
+    function syncCompareCheckboxes() {
+      document.querySelectorAll('input[data-compare-id]').forEach(function (cb) {
+        const checked = state.compareIds.includes(cb.dataset.compareId);
+        cb.checked = checked;
+        const card = cb.closest('.car-card');
+        if (card) card.classList.toggle('is-compared', checked);
+      });
+    }
+
+    if (dom.featuredGrid) {
+      dom.featuredGrid.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-open-details]');
+        if (trigger) {
+          openDetailsDrawer(trigger.dataset.openDetails, trigger);
+        }
+      });
+
+      dom.featuredGrid.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const trigger = e.target.closest('.media-frame[data-open-details]');
+          if (trigger) {
+            e.preventDefault();
+            openDetailsDrawer(trigger.dataset.openDetails, trigger);
+          }
+        }
+      });
+
+      dom.featuredGrid.addEventListener('change', function (e) {
+        const checkbox = e.target.closest('input[data-compare-id]');
+        if (!checkbox) return;
+        const carId = checkbox.dataset.compareId;
+        if (checkbox.checked) {
+          if (state.compareIds.includes(carId)) return;
+          if (state.compareIds.length >= 2) {
+            checkbox.checked = false;
+            showToast('You can compare up to 2 cars at a time. Clear one to add another.');
+            return;
+          }
+          state.compareIds.push(carId);
+        } else {
+          state.compareIds = state.compareIds.filter(function (id) { return id !== carId; });
+        }
+        syncCompareCheckboxes();
+        updateCompareBar();
+      });
+    }
+
+    /* =========================================================================
+       HASH-BASED MULTI-PAGE ROUTER (Separate pages inside one Hostinger file)
+       Routes: #/ , #/inventory , #/services , #/process , #/trade-in , #/showroom
+       Also supports #/request and #/trade-in?tab=request|trade
+       ========================================================================= */
+    const PAGE_TITLES = {
+      home: 'Skyline Motors by Saad Imports — Luxury & Imported Cars in Lahore',
+      inventory: 'Inventory — Skyline Motors by Saad Imports',
+      services: 'Services — Skyline Motors by Saad Imports',
+      process: 'Import Process — Skyline Motors by Saad Imports',
+      'trade-in': 'Trade-In & Request — Skyline Motors by Saad Imports',
+      showroom: 'Showroom — Skyline Motors by Saad Imports'
+    };
+
+    function parseHashRoute() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '');
+      if (!rawHash || rawHash === '/' || rawHash === 'top' || rawHash === 'main-content') {
+        return { page: 'home', tab: null };
+      }
+
+      const parts = rawHash.split('?');
+      const path = parts[0].replace(/^\/+|\/+$/g, '').toLowerCase();
+      const query = new URLSearchParams(parts[1] || '');
+      const tabParam = query.get('tab');
+
+      if (path === 'inventory') return { page: 'inventory', tab: null };
+      if (path === 'services') return { page: 'services', tab: null };
+      if (path === 'process') return { page: 'process', tab: null };
+      if (path === 'showroom') return { page: 'showroom', tab: null };
+      if (path === 'request') return { page: 'trade-in', tab: 'request' };
+      if (path === 'trade-in' || path === 'inquiry') {
+        return { page: 'trade-in', tab: tabParam === 'request' ? 'request' : 'trade' };
+      }
+
+      return { page: 'home', tab: null };
+    }
+
+    function applyRoute(shouldScrollTop) {
+      const route = parseHashRoute();
+      const pages = document.querySelectorAll('.page-view');
+
+      pages.forEach(function (view) {
+        const isActive = view.dataset.page === route.page;
+        view.classList.toggle('is-active', isActive);
+        view.setAttribute('aria-hidden', String(!isActive));
+        if (isActive) {
+          view.querySelectorAll('.reveal').forEach(function (el) {
+            el.classList.add('is-in');
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-nav]').forEach(function (link) {
+        if (link.dataset.nav === route.page) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      if (route.page === 'trade-in' && route.tab) {
+        switchFormTab(route.tab);
+      }
+
+      if (route.page === 'inventory') {
+        syncCompareCheckboxes();
+      } else if (route.page === 'home') {
+        syncCompareCheckboxes();
+      }
+
+      document.title = PAGE_TITLES[route.page] || PAGE_TITLES.home;
+      setMobileMenuOpen(false);
+
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    }
+
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash === '#main-content') {
+        const mainEl = document.getElementById('main-content');
+        if (mainEl) {
+          mainEl.setAttribute('tabindex', '-1');
+          mainEl.focus();
+        }
+        return;
+      }
+      if (state.activeDrawer) {
+        closeActiveDrawer(true);
+      }
+      applyRoute(true);
+    });
+
+    /* =========================================================================
        BOOT
        ========================================================================= */
     applyConfig();
     renderInventory();
+    renderFeaturedHome();
     updateCompareBar();
+    applyRoute(false);
     initRevealAnimations();
   </script>
 </body>
